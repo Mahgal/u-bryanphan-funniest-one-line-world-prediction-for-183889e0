@@ -69,6 +69,15 @@ def audit(text):
     for name, present in beats.items():
         if not present:
             problems.append(f"missing beat: {name}")
+    # Second pass: one prediction, one sentence, one escalation.
+    # The assistants must do three things in order (summarise,
+    # declare, book); a second sentence would explain the joke.
+    if text.count(".") != 1:
+        problems.append("a prediction lands in one sentence")
+    order = [text.find(word) for word in
+             ("summarise", "declare", "book")]
+    if order != sorted(order) or -1 in order:
+        problems.append("escalation order: summarise, declare, book")
     return problems
 
 
